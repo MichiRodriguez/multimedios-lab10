@@ -1,0 +1,113 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #87c5ff;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+
+
+
+.contenedor {
+    width: 320px;
+    margin-top: 40px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.itemazul {
+    background-color: #0d2a63;
+    color: white;
+    padding: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    transition: background-color 0.3s;
+}
+
+.itemazul:hover {
+    background-color: #1f4bb5;
+    cursor: pointer;
+}
+
+.itemblanco {
+    background-color: white;
+    text-align: center;
+    padding: 10px;
+    font-weight: bold;
+}
+
+
+
+
+
+.poster2 {
+    width: 320px;
+    margin: 40px 0;
+    background-color: #f4c542;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+
+    animation: mover 3s alternate infinite;
+}
+
+.bloques {
+    margin-bottom: 15px;
+}
+
+.bloque {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 3px;
+    font-weight: bold;
+}
+
+.azul {
+    background-color: #00aaff;
+    color: white;
+}
+
+.blanco {
+    background-color: white;
+    color: black;
+}
+
+.morado {
+    background-color: purple;
+    color: white;
+}
+
+.mensaje {
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.texto-qr {
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.qr img {
+    width: 120px;
+    margin: 10px 0;
+}
+
+.personas img {
+    width: 100%;
+    height: auto;
+    margin-top: 15px;
+    border-radius: 5px;
+}
+
+
+@keyframes mover {
+    0%, 100% {transform: translate(0);}
+    50% {transform: translate(20px);}
+}
