@@ -1,25 +1,42 @@
 class ItemsAzul extends HTMLElement {
-    connectedCallback() {
-        const label = this.getAttribute("label") ?? "";
+    constructor() {
+        super();
+        this.attachShadow({ mode: "open" });
+    }
 
-        this.setHTMLUnsafe(/* html */`
+    connectedCallback() {
+        this.shadowRoot.setHTMLUnsafe(/* html */`
             <style>
-                @scope {
-                    .itemazul {
-                        background-color: #0d2a63;
-                        color: white;
-                        padding: 12px;
-                        border-bottom: 1px solid rgba(255,255,255,0.3);
-                        transition: background-color 0.3s;
-                        cursor: pointer;
-                    }
-                    .itemazul:hover {
-                        background-color: #1f4bb5;
-                    }
+                :host {
+                    display: block;
+                    --item-bg:       #0d2a63;
+                    --item-bg-hover: #1f4bb5;
+                    --item-color:    white;
+                    --item-padding:  12px;
+                    --item-border:   rgba(255, 255, 255, 0.3);
+                }
+
+                .itemazul {
+                    background-color: var(--item-bg);
+                    color:            var(--item-color);
+                    padding:          var(--item-padding);
+                    border-bottom:    1px solid var(--item-border);
+                    transition:       background-color 0.3s;
+                    cursor:           pointer;
+                }
+
+                .itemazul:hover {
+                    background-color: var(--item-bg-hover);
+                }
+
+                ::slotted(p) {
+                    margin: 0;
                 }
             </style>
-            <div class="itemazul">
-                <p>${label} ➜</p>
+
+            <div class="itemazul" part="item">
+                <slot>Ítem</slot>
+                <span part="arrow">➜</span>
             </div>
         `);
     }

@@ -1,30 +1,42 @@
 class MenuUcr extends HTMLElement {
+    constructor() {
+        super();
+        this.attachShadow({ mode: "open" });
+    }
+
     connectedCallback() {
-        this.setHTMLUnsafe(/* html */`
+        this.shadowRoot.setHTMLUnsafe(/* html */`
             <style>
-                @scope {
-                    .contenedor {
-                        width: 320px;
-                        margin-top: 40px;
-                        border-radius: 8px;
-                        overflow: hidden;
-                    }
-                    .itemblanco {
-                        background-color: white;
-                        text-align: center;
-                        padding: 10px;
-                        font-weight: bold;
-                    }
+                :host {
+                    display: block;
+                    --menu-width:      320px;
+                    --menu-margin-top: 40px;
+                    --menu-radius:     8px;
+                    --footer-bg:       white;
+                    --footer-color:    black;
+                    --footer-padding:  10px;
+                }
+
+                .contenedor {
+                    width:         var(--menu-width);
+                    margin-top:    var(--menu-margin-top);
+                    border-radius: var(--menu-radius);
+                    overflow:      hidden;
+                }
+
+                .itemblanco {
+                    background-color: var(--footer-bg);
+                    color:            var(--footer-color);
+                    text-align:       center;
+                    padding:          var(--footer-padding);
+                    font-weight:      bold;
                 }
             </style>
-            <div class="contenedor">
-                <items-azul label="Aulas 5, 6, 7"></items-azul>
-                <items-azul label="Apoyo Informático"></items-azul>
-                <items-azul label="Servidores"></items-azul>
-                <items-azul label="Laboratorio 1 y 2"></items-azul>
-                <items-azul label="Coordinación Informática Empresarial"></items-azul>
-                <div class="itemblanco">
-                    <p>UCR</p>
+
+            <div class="contenedor" part="contenedor">
+                <slot></slot>
+                <div class="itemblanco" part="footer">
+                    <slot name="logo">UCR</slot>
                 </div>
             </div>
         `);
