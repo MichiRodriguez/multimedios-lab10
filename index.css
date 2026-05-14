@@ -1,0 +1,49 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #87c5ff;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+menu-ucr {
+    --menu-width:      320px;
+    --menu-margin-top: 40px;
+    --footer-bg:       white;
+}
+
+items-azul {
+    --item-bg:       #0d2a63;
+    --item-bg-hover: #1f4bb5;
+}
+
+poster-2 {
+    --poster-bg:          #f4c542;
+    --animation-duration: 3s;
+}
+
+menu-ucr::part(contenedor) {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+menu-ucr::part(footer) {
+    font-weight: bold;
+}
+
+items-azul::part(item) {
+    font-size: 15px;
+}
+
+poster-2::part(poster) {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+poster-2::part(mensaje) {
+    font-size: 18px;
+}
